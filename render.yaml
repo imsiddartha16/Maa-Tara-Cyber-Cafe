@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: maa-tara-cyber-cafe
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --threads 4 --timeout 120 app:app
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: IP_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD_PIJUSH
+        generateValue: true
+      - key: ADMIN_PASSWORD_SIDDHARTHA
+        generateValue: true
